@@ -2,7 +2,7 @@
 
 Source preview for the Xiaomi Redmi 10X 5G (`atom`). The phone uses MediaTek MT6875. The board DTS filenames and several shared SoC identifiers use MT6873.
 
-This series is based on Linux stable `v7.2.12` (`cc9de5d4b5ab6459f5774946aa3195ad51236fa8`). It adds Atom board support, MediaTek clock and pinctrl support, UFS and USB bring-up, Samsung S6E8FC01 display scanout, and FocalTech FT5452 touch. Bootloader, distribution and userspace graphics work are outside the scope of this preview.
+This series is based on Linux stable `v7.2.12` (`cc9de5d4b5ab6459f5774946aa3195ad51236fa8`). The base patches cover Atom board support, MediaTek clocks and pinctrl, UFS and USB bring-up, Samsung S6E8FC01 display scanout, and FocalTech FT5452 touch. The [Debian kernel adaptations](KERNEL-ADAPTATIONS.md) add the hardware support developed in later device builds. Bootloader, distribution and userspace graphics work are outside the scope of this preview.
 
 ## Build
 
@@ -13,7 +13,7 @@ sha256sum -c SHA256SUMS
 git clone --depth 1 --branch v7.2.12 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git linux
 test "$(git -C linux rev-parse HEAD)" = cc9de5d4b5ab6459f5774946aa3195ad51236fa8 || exit 1
 git -C linux apply --index --whitespace=nowarn "$PWD"/patches/*.patch
-test "$(git -C linux write-tree)" = bbbfc40dbf8d19e99861c02142affda43d1c7b94 || exit 1
+test "$(git -C linux write-tree)" = 5405ff8c6689ab3e36e828877ef2a159acda44b7 || exit 1
 make -C linux O="$PWD/out" ARCH=arm64 LLVM=1 atom_defconfig
 make -C linux O="$PWD/out" ARCH=arm64 LLVM=1 -j"$(nproc)" Image \
   mediatek/mt6873-xiaomi-atom.dtb \
@@ -23,7 +23,7 @@ make -C linux O="$PWD/out" ARCH=arm64 LLVM=1 -j"$(nproc)" Image \
 
 The kernel image is under `out/arch/arm64/boot/`. The DTBs are under `out/arch/arm64/boot/dts/mediatek/`. The original patch series has one trailing blank line in the base board DTS. The apply command preserves it so the resulting tree matches the recorded source exactly.
 
-On November 27, 2026, the series applied to a clean checkout and reproduced the tree above. An ARM64 build with Clang/LLD 23.1.5 and pahole 1.32 produced `Image` and all three DTBs. The base board DTB matched the SHA-256 of the historical touch-test DTB below.
+The published defconfig leaves the built-in initramfs source empty, so the build does not need an initramfs from the original development machine. An ARM64 build with Clang/LLD 23.1.5 and pahole 1.32 produced `Image` and all three DTBs. The base board DTB matched the SHA-256 of the historical touch-test DTB below.
 
 ## Device evidence
 

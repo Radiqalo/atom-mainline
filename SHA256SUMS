@@ -1,3 +1,4 @@
-5e7c1649889f11086085fd181177dafcb32fef7ccab4219391c9907389315ea9  patches/0001-feat-atom-establish-mt6873-bring-up-baseline.patch
+159e02eb3940f34170a71ca52200692fcb375a02cd8901d9ce394d8376d8fad0  patches/0001-feat-atom-establish-mt6873-bring-up-baseline.patch
 be16bcad65e6350de8c7d0a2add1e16346c590eaf0f4aaf22b7d88fed7dda0a1  patches/0002-feat-display-mt6873-dsi-ovl-rdma-scanout-with-s6e8fc.patch
 cab0ca9bb2ed85646ef598ba0520d27067d3a60211df67392d0060749b865483  patches/0003-feat-touch-integrate-mt6875-ft5452-support.patch
+de7f36aeb45e2c9ffcfaca2af9b52ce36985ebeb91e9ac6f08082bb195b9e565  patches/debian/0004-board-adaptations.patch
